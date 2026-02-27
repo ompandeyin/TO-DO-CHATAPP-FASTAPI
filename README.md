@@ -193,8 +193,7 @@ You can:
 
 ---
 
-## 👨‍💻 Author
-
-Om Pandey
-Lovely Professional University
-Developed as part of an academic backend development assignment using FastAPI.
+## 👨‍🎓 Author
+**Om Pandey**  
+Computer Science Student  
+Lovely Professional University, Punjab
