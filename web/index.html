@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TODO Chat</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">✓</div>
+        <div>
+          <div class="title">TODO Chat</div>
+          <div class="subtitle">Manage your todos like a chatbot</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnLogout" class="btn ghost" title="Logout">Logout</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card auth" id="authCard">
+        <h2>Login / Register</h2>
+        <p class="muted">Use any email + password (min 6 chars).</p>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="loginForm" class="form">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="me@example.com" required />
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" minlength="6" required />
+          <button class="btn primary" type="submit">Login</button>
+          <div class="hint">Then start chatting in the panel on the right.</div>
+        </form>
+
+        <form id="registerForm" class="form hidden">
+          <label>Full name (optional)</label>
+          <input type="text" name="full_name" placeholder="Meghana" maxlength="255" />
+          <label>Email</label>
+          <input type="email" name="email" placeholder="me@example.com" required />
+          <label>Password</label>
+          <input type="password" name="password" placeholder="min 6 characters" minlength="6" required />
+          <button class="btn primary" type="submit">Create account</button>
+          <div class="hint">After register, login from the Login tab.</div>
+        </form>
+
+        <div id="authMsg" class="msg"></div>
+      </section>
+
+      <section class="card chat">
+        <div class="chatHeader">
+          <div>
+            <h2>Chat</h2>
+            <div class="muted">Try: <code>help</code>, <code>add buy milk p2</code>, <code>list</code>, <code>done 1</code></div>
+          </div>
+          <div class="pill" id="statusPill">Not logged in</div>
+        </div>
+
+        <div class="chatBody" id="chatBody" aria-live="polite"></div>
+
+        <form class="chatInput" id="chatForm" autocomplete="off">
+          <input id="chatText" type="text" placeholder="Type a command… (help, add, list, done, delete, update)" />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

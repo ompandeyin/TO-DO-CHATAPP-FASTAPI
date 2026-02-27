@@ -1,0 +1,160 @@
+:root{
+  --bg:#0b1220;
+  --card:#0f1a2f;
+  --muted:#8aa0c2;
+  --text:#e9f1ff;
+  --line:#20314e;
+  --primary:#4c8dff;
+  --primary2:#356fe0;
+  --ok:#1fbf75;
+  --warn:#ffcc66;
+  --bad:#ff5c77;
+  --shadow: 0 12px 40px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1200px 800px at 10% 10%, #142344, transparent 55%),
+              radial-gradient(1000px 700px at 90% 30%, #132a3d, transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+.app{max-width:1100px; margin: 24px auto; padding: 0 16px;}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 16px; border:1px solid var(--line); border-radius: var(--radius);
+  background: rgba(15,26,47,.75); backdrop-filter: blur(10px); box-shadow: var(--shadow);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{
+  width:42px; height:42px; display:grid; place-items:center;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  font-weight: 800;
+}
+.title{font-size:18px; font-weight:800}
+.subtitle{font-size:12px; color: var(--muted)}
+
+.actions{display:flex; gap:10px; align-items:center}
+
+.grid{
+  display:grid; grid-template-columns: 360px 1fr; gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 900px){
+  .grid{grid-template-columns: 1fr;}
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(15,26,47,.75);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+h2{margin:0 0 8px 0}
+.muted{color: var(--muted); font-size: 13px}
+code{background: rgba(255,255,255,.07); padding:2px 6px; border-radius:8px; border:1px solid rgba(255,255,255,.08)}
+
+.btn{
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor:pointer;
+  font-weight: 700;
+}
+.btn:hover{background: rgba(255,255,255,.10)}
+.btn.primary{
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  border: none;
+}
+.btn.primary:hover{filter: brightness(1.05)}
+.btn.ghost{background: transparent}
+
+.form{display:flex; flex-direction:column; gap:8px; margin-top: 10px}
+label{font-size: 12px; color: var(--muted)}
+input{
+  padding: 10px 12px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(3,8,16,.35);
+  color: var(--text);
+  outline: none;
+}
+input:focus{border-color: rgba(76,141,255,.55)}
+.hint{color: var(--muted); font-size: 12px; margin-top: 6px}
+.hidden{display:none}
+.msg{margin-top: 12px; font-size: 13px}
+.msg.good{color: var(--ok)}
+.msg.bad{color: var(--bad)}
+.msg.warn{color: var(--warn)}
+
+.tabs{display:flex; gap: 8px; margin-top: 12px}
+.tab{
+  flex:1;
+  border-radius: 12px;
+  padding: 10px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  cursor:pointer;
+  font-weight:800;
+}
+.tab.active{background: rgba(76,141,255,.18); border-color: rgba(76,141,255,.35)}
+
+.chat{display:flex; flex-direction:column; min-height: 560px}
+.chatHeader{display:flex; justify-content:space-between; align-items:flex-start; gap: 10px}
+.pill{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pill.ok{color: var(--ok); border-color: rgba(31,191,117,.35); background: rgba(31,191,117,.12)}
+.pill.bad{color: var(--bad); border-color: rgba(255,92,119,.35); background: rgba(255,92,119,.12)}
+
+.chatBody{
+  margin-top: 12px;
+  flex:1;
+  overflow:auto;
+  padding: 8px;
+  border-radius: 14px;
+  border:1px solid rgba(255,255,255,.08);
+  background: rgba(3,8,16,.25);
+}
+.bubble{
+  max-width: 88%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  margin: 8px 0;
+  line-height: 1.35;
+  border:1px solid rgba(255,255,255,.10);
+  white-space: pre-wrap;
+}
+.bubble.user{
+  margin-left:auto;
+  background: rgba(76,141,255,.14);
+  border-color: rgba(76,141,255,.28);
+}
+.bubble.bot{
+  margin-right:auto;
+  background: rgba(255,255,255,.06);
+}
+.bubble small{display:block; margin-top: 6px; color: var(--muted); font-size: 11px}
+
+.chatInput{
+  margin-top: 12px;
+  display:flex; gap: 10px;
+}
+.chatInput input{flex:1}
